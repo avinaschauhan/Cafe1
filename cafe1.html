@@ -1,0 +1,354 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew &amp; Bean Café — Fresh Coffee. Fresh Conversations. | Lucknow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            primary: {
+              50: '#fdf8f3',
+              100: '#f7eadc',
+              200: '#edd2b8',
+              300: '#dfb38a',
+              400: '#ce8d58',
+              500: '#b86d35',
+              600: '#9a5428',
+              700: '#7d4121',
+              800: '#5c301a',
+              900: '#3a1e11',
+              950: '#231109'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    @keyframes scrollDrop {
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+    .hero-zoom {
+      animation: kenBurns 18s ease-in-out infinite alternate;
+    }
+    .scroll-indicator-bar {
+      animation: scrollDrop 2s ease-in-out infinite;
+    }
+    .faq-content {
+      transition: max-height 0.3s ease-in-out, opacity 0.25s ease-in-out;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 24px rgba(58, 30, 17, 0.08);
+    }
+    .img-fallback {
+      background: linear-gradient(135deg, #5c301a 0%, #3a1e11 100%);
+    }
+  </style>
+</head>
+<body class="bg-primary-50 text-gray-900 font-sans antialiased selection:bg-primary-200 selection:text-primary-900">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center gap-4">
+        <a href="#home" class="flex items-center space-x-2.5 group shrink-0">
+          <i data-lucide="coffee" id="nav-logo-icon" class="w-8 h-8 text-white transition-colors"></i>
+          <span id="nav-logo-text" class="font-serif text-2xl font-bold tracking-tight text-white transition-colors">Brew &amp; Bean</span>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-7">
+          <a href="#home" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Home</a>
+          <a href="#about" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">About</a>
+          <a href="#specials" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Specials</a>
+          <a href="#menu" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Menu</a>
+          <a href="#gallery" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Gallery</a>
+          <a href="#reviews" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Reviews</a>
+          <a href="#visit" class="nav-link text-sm font-medium text-gray-200 hover:text-primary-400 transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition-all" aria-label="Open order bag">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Order</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-primary-500 text-white">0</span>
+          </button>
+
+          <a href="#reservation" id="nav-cta" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-primary-900 hover:bg-primary-100 shadow-sm">
+            Book a Table
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-primary-100 shadow-xl mt-3">
+      <div class="max-w-7xl mx-auto px-4 py-5 space-y-2">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Home</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">About</a>
+        <a href="#specials" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Specials</a>
+        <a href="#menu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Menu</a>
+        <a href="#gallery" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Gallery</a>
+        <a href="#reviews" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Reviews</a>
+        <a href="#visit" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-gray-800 font-medium hover:bg-primary-50 hover:text-primary-700">Contact</a>
+        <div class="pt-2">
+          <a href="#reservation" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-xl font-semibold bg-primary-900 text-white hover:bg-primary-800">Book a Table</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0 img-fallback">
+      <img
+        alt="Brew &amp; Bean Café coffee atmosphere"
+        class="w-full h-full object-cover text-transparent object-center hero-zoom"
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=2000"
+      >
+      <div class="absolute inset-0 bg-gradient-to-b from-primary-950/75 via-primary-950/60 to-primary-950/85"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-28">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-primary-100 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Open Daily &bull; Faizabad Road, Near GITM College, Lucknow</span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-[1.05]">
+        Brew &amp; Bean Café
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl md:text-2xl text-primary-100/90 font-light max-w-2xl mx-auto">
+        Fresh Coffee. Fresh Conversations. Handcrafted espresso, warm artisan bakes, and cozy corners made for studying, catching up, and unwinding.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-9">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-primary-600 text-white rounded-full font-semibold hover:bg-primary-500 transition-all shadow-lg shadow-primary-950/40 flex items-center justify-center gap-2 group">
+          <span>View Menu</span>
+          <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <a href="#reservation" class="w-full sm:w-auto px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 rounded-full font-semibold hover:bg-white/20 transition-all">
+          Book a Table
+        </a>
+      </div>
+
+      <!-- Quick Highlights -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3.5 text-left flex items-center gap-3">
+          <i data-lucide="wifi" class="w-5 h-5 text-primary-300 shrink-0"></i>
+          <div>
+            <p class="text-white text-sm font-semibold">Free Wi-Fi</p>
+            <p class="text-primary-200/80 text-xs">Work &amp; study friendly</p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3.5 text-left flex items-center gap-3">
+          <i data-lucide="bean" class="w-5 h-5 text-primary-300 shrink-0"></i>
+          <div>
+            <p class="text-white text-sm font-semibold">100% Arabica</p>
+            <p class="text-primary-200/80 text-xs">Freshly roasted daily</p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3.5 text-left flex items-center gap-3">
+          <i data-lucide="trees" class="w-5 h-5 text-primary-300 shrink-0"></i>
+          <div>
+            <p class="text-white text-sm font-semibold">Garden Seating</p>
+            <p class="text-primary-200/80 text-xs">Pet-friendly patio</p>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3.5 text-left flex items-center gap-3">
+          <i data-lucide="star" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+          <div>
+            <p class="text-white text-sm font-semibold">4.6 / 5 Rated</p>
+            <p class="text-primary-200/80 text-xs">1,240+ local reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white/75 hover:text-white transition-colors" aria-label="Scroll to Our Story">
+      <span class="text-xs font-medium tracking-widest uppercase mb-2">Scroll</span>
+      <div class="w-px h-10 bg-white/30 overflow-hidden relative">
+        <div class="w-full h-1/2 bg-white scroll-indicator-bar"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- About / Our Story Section -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
+        <div class="relative">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl img-fallback">
+            <img
+              alt="Brew &amp; Bean Café warm interior"
+              class="w-full h-full object-cover text-transparent"
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=80&w=1000"
+            >
+          </div>
+          <div class="absolute -bottom-6 -right-4 sm:-right-6 bg-primary-900 text-white p-7 rounded-2xl shadow-xl max-w-xs hidden sm:block">
+            <span class="text-xs font-semibold uppercase tracking-widest text-primary-300">Lucknow's Favorite</span>
+            <h3 class="font-serif text-2xl font-bold mt-1 mb-2">Since 2015</h3>
+            <p class="text-primary-100/85 text-sm leading-relaxed">Brewing perfect moments for our community every single day.</p>
+          </div>
+        </div>
+
+        <div class="space-y-8">
+          <div>
+            <span class="text-primary-600 font-semibold text-sm uppercase tracking-widest">Our Story</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-6">Crafted for Coffee Lovers &amp; Everyday Conversations</h2>
+            <p class="text-lg text-gray-600 leading-relaxed">
+              Brew &amp; Bean Café is a cozy neighborhood café serving handcrafted coffee, fresh bakery items, sandwiches, wood-fired pizzas, shakes, and desserts. Located right across from GITM College on Faizabad Road, it's a favorite hangout for students, freelancers, and families looking for a comfortable place to relax, collaborate, or work.
+            </p>
+            <p class="text-primary-800 font-serif font-medium mt-6 text-lg italic">— Avinash Chauhan, Owner</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-gray-100">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-primary-50 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5 text-primary-600"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-1.5">Opening Hours</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>Mon – Thu: 8:00 AM – 10:00 PM</li>
+                  <li>Fri – Sat: 8:00 AM – 11:00 PM</li>
+                  <li>Sun: 9:00 AM – 10:00 PM</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full bg-primary-50 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-primary-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-1">Location</h4>
+                  <p class="text-sm text-gray-600">Faizabad Road, In front of GITM College, Lucknow, Uttar Pradesh 226028</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full bg-primary-50 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-primary-600"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-1">Contact</h4>
+                  <a href="tel:+919876543210" class="text-sm text-primary-700 font-medium hover:underline">+91 98765 43210</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-100">
+            <div>
+              <p class="font-serif text-3xl font-bold text-primary-900">10+</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Years Brewing</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-primary-900">36+</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Artisan Items</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl font-bold text-primary-900">1.2k+</p>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Happy Guests</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Specials Visual Section -->
+  <section id="specials" class="py-20 bg-primary-100/50 border-y border-primary-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-primary-600 font-semibold text-sm uppercase tracking-widest">Barista &amp; Kitchen Picks</span>
+          <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">Signature Specials</h2>
+        </div>
+        <p class="text-gray-600 max-w-md text-sm sm:text-base">
+          Most-ordered favorites across Lucknow — add them directly to your order bag for dine-in or quick takeaway.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Special 1 -->
+        <article class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-primary-100 flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden img-fallback">
+            <img
+              alt="Signature Hazelnut Latte Art"
+              class="w-full h-full object-cover text-transparent group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1582229559590-b183ddcf84c8?auto=format&fit=crop&q=80&w=800"
+            >
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-primary-900/90 text-white backdrop-blur-sm">Bestseller</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-bold text-gray-900">Velvet Café Latte</h3>
+                <span class="font-bold text-primary-700 text-lg shrink-0">₹190</span>
+              </div>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Double-shot Arabica espresso folded into silky micro-foamed milk with hand-poured latte art.</p>
+            </div>
+            <button type="button" data-add-item="coffee-latte" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-primary-50 text-primary-900 font-semibold text-sm hover:bg-primary-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add to Order</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Special 2 -->
+        <article class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all group border border-primary-100 flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden img-fallback">
+            <img
+              alt="Margherita Artisan Pizza"
+              class="w-full h-full object-cover text-transparent group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800"
+            >
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-amber-600/95 text-white backdrop-blur-sm">Chef's Pick</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-bold text-gray-900">Classic Margherita Pizza</h3>
+                <span class="font-bold text-primary-700 text-lg shrink-0">₹320</span>
+              </div>
+              <p class="text-sm text-gray-600 mt-2 leading-relaxed">Hand-stretched thin crust baked crisp with San Marzano style tomato sauce, fresh basil, and mozzarella.</p>
+            </div>
+            <button type="button" data-add-item="pizza-margherita" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-primary-50 text-primary-900 font-semibold text-sm hover:bg-primary-900 hover:text-white transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add to Order</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Special 3 -->
+        <article class="bg-white r
